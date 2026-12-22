@@ -6,7 +6,7 @@ another. It is a small demo of calling an HTTP API from a Streamlit page.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10, the version the app and its tests were run on
 - A network connection, because the joke comes from a public API
 
 ## Setup
@@ -21,18 +21,25 @@ and the page loads a joke.
 
 ## Hosted demo
 
-The app was previously deployed on Streamlit Community Cloud:
+The app was deployed on Streamlit Community Cloud some time ago:
 https://randomjoke-generator-wey2rxappppotdfvcf8tntzp.streamlit.app/
 
-Community Cloud apps sleep when nobody uses them, so the first visit can take a
-little while to wake. The local setup above is the reliable way to run it.
+That deployment is historical and unverified: when checked signed out it
+redirected into a sign-in loop rather than showing the app. Treat the link as a
+record of where it used to run, not as a working demo. The local setup above is
+the way to run it.
 
 ## How it works
 
 `app.py` is the page. `joke_client.py` calls
-`https://official-joke-api.appspot.com/random_joke`, checks the response has
-the `type`, `setup` and `punchline` fields, and returns it. A failed call or a
-malformed response shows an error on the page instead of a traceback.
+`https://official-joke-api.appspot.com/random_joke` and returns a single joke
+object. It rejects a response that is not an object, that is missing `type`,
+`setup` or `punchline`, or whose fields are not non-empty text. A failed call or
+a rejected response shows an error on the page instead of a traceback, and the
+**Another joke** button stays available so a retry needs no reload.
+
+The page fetches once per run. A click on **Another joke** reruns the page,
+which fetches exactly one new joke.
 
 ## Tests
 

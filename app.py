@@ -1,5 +1,6 @@
 import streamlit as st
-import requests
+
+from joke_client import fetch_joke
 
 # Set page title and style
 st.set_page_config(page_title="Random Joke Generator", layout="wide", page_icon=":joy:")
@@ -20,8 +21,11 @@ st.title("Random Joke Generator")
 st.markdown("---")
 
 # Fetch a random joke from an API
-response = requests.get("https://official-joke-api.appspot.com/random_joke")
-joke_data = response.json()
+try:
+    joke_data = fetch_joke()
+except Exception as error:
+    st.error(f"Could not load a joke: {error}")
+    st.stop()
 
 # Display the joke
 st.write(f"**Category:** {joke_data['type']}")
@@ -29,9 +33,5 @@ st.markdown(f"<h1 style='font-size: 36px;'>{joke_data['setup']}</h1>", unsafe_al
 st.markdown(f"**Punchline:** {joke_data['punchline']}")
 
 # Button to fetch a new joke
-if st.button("Get Another Joke"):
-    response = requests.get("https://official-joke-api.appspot.com/random_joke")
-    joke_data = response.json()
-    st.write(f"**Category:** {joke_data['type']}")
-    st.markdown(f"<h1 style='font-size: 36px;'>{joke_data['setup']}</h1>", unsafe_allow_html=True)
-    st.markdown(f"**Punchline:** {joke_data['punchline']}")
+if st.button("Another joke"):
+    st.rerun()

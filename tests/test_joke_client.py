@@ -1,9 +1,13 @@
 import pytest
+from pathlib import Path
 import requests
 from streamlit.testing.v1 import AppTest
 
 import joke_client
 from joke_client import JOKE_API_URL, fetch_joke
+
+# An absolute path: streamlit resolves a relative one against this file, not the cwd.
+APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 GOOD_JOKE = {"type": "programming",
              "setup": "Why do programmers prefer dark mode?",
@@ -81,7 +85,7 @@ def test_page_fetches_exactly_once_per_run(monkeypatch):
         return {"type": "programming", "setup": "Why dark mode?", "punchline": "Bugs."}
 
     monkeypatch.setattr(joke_client, "fetch_joke", fake_fetch)
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(APP).run()
     assert not app.exception
     assert len(calls) == 1
     app.button[0].click().run()
@@ -94,7 +98,7 @@ def test_page_shows_an_error_and_keeps_the_button(monkeypatch):
         raise ValueError("joke response is missing: punchline")
 
     monkeypatch.setattr(joke_client, "fetch_joke", failing_fetch)
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(APP).run()
     assert len(app.error) == 1
     assert "Could not load a joke" in app.error[0].value
     assert len(app.button) == 1

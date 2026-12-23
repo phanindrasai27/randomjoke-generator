@@ -49,7 +49,7 @@ python -m pytest -q
 ```
 
 The tests use a fake session, so they do not need the network. CI runs the same
-command on Python 3.10 for every push and pull request.
+command on Python 3.10 for pushes to `main` and for pull requests.
 
 ## Layout
 

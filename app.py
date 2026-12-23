@@ -1,5 +1,6 @@
 import streamlit as st
-import requests
+
+from joke_client import fetch_joke
 
 # Set page title and style
 st.set_page_config(page_title="Random Joke Generator", layout="wide", page_icon=":joy:")
@@ -19,19 +20,18 @@ st.markdown(page_bg, unsafe_allow_html=True)
 st.title("Random Joke Generator")
 st.markdown("---")
 
+# The button comes before the fetch: a click reruns the script, and the single
+# run that follows fetches one new joke. It stays on screen when the fetch fails.
+st.button("Another joke")
+
 # Fetch a random joke from an API
-response = requests.get("https://official-joke-api.appspot.com/random_joke")
-joke_data = response.json()
+try:
+    joke_data = fetch_joke()
+except Exception as error:
+    st.error(f"Could not load a joke: {error}")
+    st.stop()
 
-# Display the joke
+# Display the joke as text, not as HTML from the API
 st.write(f"**Category:** {joke_data['type']}")
-st.markdown(f"<h1 style='font-size: 36px;'>{joke_data['setup']}</h1>", unsafe_allow_html=True)
+st.subheader(joke_data["setup"])
 st.markdown(f"**Punchline:** {joke_data['punchline']}")
-
-# Button to fetch a new joke
-if st.button("Get Another Joke"):
-    response = requests.get("https://official-joke-api.appspot.com/random_joke")
-    joke_data = response.json()
-    st.write(f"**Category:** {joke_data['type']}")
-    st.markdown(f"<h1 style='font-size: 36px;'>{joke_data['setup']}</h1>", unsafe_allow_html=True)
-    st.markdown(f"**Punchline:** {joke_data['punchline']}")

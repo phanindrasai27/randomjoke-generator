@@ -6,7 +6,7 @@ another. It is a small demo of calling an HTTP API from a Streamlit page.
 
 ## Requirements
 
-- Python 3.10, the version the app and its tests were run on
+- Python 3.11, the version the app and its tests were run on, because streamlit 1.68 needs 3.11 or newer
 - A network connection, because the joke comes from a public API
 
 ## Setup
@@ -49,7 +49,7 @@ python -m pytest -q
 ```
 
 The tests use a fake session, so they do not need the network. CI runs the same
-command on Python 3.10 for pushes to `main` and for pull requests.
+command on Python 3.11 for pushes to `main` and for pull requests.
 
 ## Layout
 
